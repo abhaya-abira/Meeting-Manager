@@ -7,7 +7,7 @@ interface AuthRequest extends Request {
 
 export const getMeetings = async (req: AuthRequest, res: Response) => {
   try {
-    const meetings = await Meeting.find({ userId: req.userId });
+    const meetings = await Meeting.find({ userId: req.userId }).sort({ startTime: 1 });
     res.json(meetings);
   } catch (error) {
     res.status(500).json({ message: 'Error fetching meetings', error });
